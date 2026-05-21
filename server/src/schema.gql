@@ -1,0 +1,272 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type VehicleModel {
+  id: Int!
+  type: String!
+  status: String!
+  plate: String!
+  name: String!
+  imageUrl: String!
+  fuelLevel: String
+  currentKm: Int!
+  cleanStatus: String
+  borrowRequestId: Int
+  borrowRequest: BorrowRequestModel
+}
+
+type UserModel {
+  id: Int!
+  fullName: String!
+  shortName: String!
+  email: String!
+  password: String!
+  phone: String!
+  avatar: String!
+  birth: String!
+  role: String!
+  position: String!
+}
+
+type BorrowRequestModel {
+  id: Int!
+  reason: String!
+  status: BorrowRequestStatus!
+  type: BorrowRequestType!
+  createdAt: DateTime
+  updatedAt: DateTime
+  requestedById: Float!
+  vehicleId: Int!
+  vehicle: VehicleModel
+  requestedBy: UserModel
+}
+
+enum BorrowRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  RETURNED
+}
+
+enum BorrowRequestType {
+  BORROW
+  RETURN
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DeleteBorrowRequestResponse {
+  success: Boolean!
+  message: String!
+}
+
+type SubmitBorrowRequestResponse {
+  success: Boolean!
+  message: String!
+  requestId: Float
+}
+
+type ApproveBorrowRequestResponse {
+  success: Boolean!
+  message: String!
+}
+
+type ApproveRefuelRequestResponse {
+  success: Boolean!
+  message: String!
+}
+
+type RefuelRequestModel {
+  id: Int!
+  liters: Float!
+  fuelLevel: String!
+  previousFuelLevel: String!
+  note: String
+  status: RefuelRequestStatus!
+  type: RefuelRequestType!
+  createdAt: DateTime
+  updatedAt: DateTime
+  requestedById: Int!
+  vehicleId: Int!
+  vehicle: VehicleModel
+  requestedBy: UserModel
+}
+
+enum RefuelRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RefuelRequestType {
+  REFUEL
+}
+
+type SubmitRefuelRequestResponse {
+  success: Boolean!
+  message: String!
+  requestId: Float
+}
+
+type ApproveReturnRequestResponse {
+  success: Boolean!
+  message: String!
+}
+
+type ReturnRequestModel {
+  id: Int!
+  currentKm: Int!
+  kmIncrease: Int!
+  fuelLevel: String!
+  cleanStatus: String!
+  note: String
+  status: ReturnRequestStatus!
+  type: ReturnRequestType!
+  createdAt: DateTime
+  updatedAt: DateTime
+  requestedById: Int!
+  vehicleId: Int!
+  vehicle: VehicleModel
+  requestedBy: UserModel
+}
+
+enum ReturnRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ReturnRequestType {
+  RETURN
+}
+
+type SubmitReturnRequestResponse {
+  success: Boolean!
+  message: String!
+  requestId: Float
+}
+
+type Query {
+  users: [UserModel!]!
+  user(id: Int!): UserModel!
+  vehicles: [VehicleModel!]!
+  vehicle(id: Int!): VehicleModel!
+  getAllBorrows: [BorrowRequestModel!]!
+  getBorrowRequest(id: Int!): BorrowRequestModel!
+  getAllReturns: [ReturnRequestModel!]!
+  getReturnRequest(id: Int!): ReturnRequestModel!
+  getAllRefuels: [RefuelRequestModel!]!
+  getRefuelRequest(id: Int!): RefuelRequestModel!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): UserModel!
+  updateUser(input: UpdateUserInput!): UserModel!
+  deleteUser(id: Int!): Boolean!
+  createVehicle(input: CreateVehicleInput!): VehicleModel!
+  updateVehicle(input: UpdateVehicleInput!): VehicleModel!
+  deleteVehicle(id: Int!): Boolean!
+  submitBorrowRequest(input: SubmitBorrowRequestInput!): SubmitBorrowRequestResponse!
+  updateBorrowRequest(input: UpdateBorrowRequestInput!): BorrowRequestModel!
+  deleteBorrowRequest(id: Int!): DeleteBorrowRequestResponse!
+  approveBorrowRequest(id: Int!): ApproveBorrowRequestResponse!
+  rejectBorrowRequest(id: Int!): ApproveBorrowRequestResponse!
+  submitReturnRequest(input: SubmitReturnRequestInput!): SubmitReturnRequestResponse!
+  approveReturnRequest(id: Int!): ApproveReturnRequestResponse!
+  rejectReturnRequest(id: Int!): ApproveReturnRequestResponse!
+  submitRefuelRequest(input: SubmitRefuelRequestInput!): SubmitRefuelRequestResponse!
+  approveRefuelRequest(id: Int!): ApproveRefuelRequestResponse!
+  rejectRefuelRequest(id: Int!): ApproveRefuelRequestResponse!
+}
+
+input CreateUserInput {
+  id: Float
+  fullName: String
+  shortName: String
+  email: String
+  password: String
+  phone: String
+  avatar: String
+  birth: String
+  role: String
+  position: String
+}
+
+input UpdateUserInput {
+  id: Int!
+  fullName: String
+  shortName: String
+  email: String
+  password: String
+  phone: String
+  avatar: String
+  birth: String
+  role: String
+  position: String
+}
+
+input CreateVehicleInput {
+  type: String!
+  plate: String!
+  name: String!
+  imageUrl: String
+  fuelLevel: String
+  currentKm: Int
+  cleanStatus: String
+}
+
+input UpdateVehicleInput {
+  id: Int!
+  type: String
+  plate: String
+  name: String
+  imageUrl: String
+  fuelLevel: String
+  currentKm: Int
+  cleanStatus: String
+}
+
+input SubmitBorrowRequestInput {
+  vehicleId: Int!
+  reason: String!
+}
+
+input UpdateBorrowRequestInput {
+  id: Int!
+  reason: String
+  type: BorrowRequestType
+  vehicleId: Int
+}
+
+input SubmitReturnRequestInput {
+  vehicleId: Int!
+  currentKm: Int!
+  fuelLevel: FuelLevel!
+  cleanStatus: CleanStatus!
+  note: String
+}
+
+enum FuelLevel {
+  EMPTY
+  QUARTER
+  HALF
+  THREE_QUARTER
+  FULL
+}
+
+enum CleanStatus {
+  CLEAN
+  DIRTY
+}
+
+input SubmitRefuelRequestInput {
+  vehicleId: Int!
+  liters: Float!
+  fuelLevel: FuelLevel!
+  previousFuelLevel: FuelLevel!
+  note: String
+}
